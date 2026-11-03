@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects } from '../data/site';
+const segments = ['All', 'Residential', 'Commercial', 'Farm & Ranch'];
+---
+<Base title="Fence Projects in Billings, MT" description="Photos of cedar, vinyl, iron, chain link, and ranch fence installed by Big Sky Boundaries around Billings, Laurel, Lockwood, Shepherd, and Huntley, Montana." current="/projects/">
+  <PageHeader title="Our Projects" lead="Real jobs around Billings and Yellowstone County. Filter by the kind of work you're planning." image="/images/header-chainlink.jpg" crumb="Projects" />
+
+  <section class="sec g"><div class="in stack">
+    <div class="filters" role="group" aria-label="Filter projects">
+      {segments.map((s) => <button type="button" data-seg={s} aria-pressed={s === 'All' ? 'true' : 'false'}>{s}</button>)}
+    </div>
+    <div class="grid" id="projects">
+      {projects.map((p) => <figure class="proj" data-seg={p.segment} style="margin:0"><img src={p.image} alt={p.alt} loading="lazy"><figcaption><b>{p.title}</b><br><span>{p.where} · {p.segment} · {p.type}</span></figcaption></figure>)}
+    </div>
+  </div></section>
+
+  <CtaBand title="Want one like these?" text="Send a photo of your yard or lot and we'll tell you what it would take." />
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    const items = document.querySelectorAll<HTMLElement>('.proj');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const seg = b.dataset.seg;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((it) => { it.hidden = seg !== 'All' && it.dataset.seg !== seg; });
+    }));
+  </script>
+</Base>

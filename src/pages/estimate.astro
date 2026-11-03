@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import { business } from '../data/site';
+---
+<Base title="Free Fence Estimate in Billings, MT" description="Request a free fence estimate from Big Sky Boundaries. Four quick questions, a call back the same business day, and an on-site visit within a few days." current="/estimate/">
+  <PageHeader title="Free Estimate" lead="Four questions. We'll call you back with next steps, usually the same business day." image="/images/vinyl-white-run.jpg" crumb="Free Estimate" />
+
+  <section class="sec g"><div class="in">
+    <div class="feat" style="align-items:start">
+      <EstimateForm flat />
+      <div class="prose">
+        <h2>Or just call</h2>
+        <p style="font-family:var(--head);font-size:30px;font-weight:800"><a href={business.phoneHref} style="text-decoration:none">{business.phone}</a></p>
+        <p>{business.hours}. If we're on a job and miss you, we call back the same day.</p>
+        <h3>What happens next</h3>
+        <ol style="display:grid;gap:8px">
+          <li>We call to confirm the town, the footage, and what you're fencing.</li>
+          <li>We come out, measure, check property pins and utility locates, and talk through materials.</li>
+          <li>You get a written per-foot price, usually that same day.</li>
+        </ol>
+        <h3>Helpful to have ready</h3>
+        <ul style="display:grid;gap:6px">
+          <li>Rough length of the fence line, in feet</li>
+          <li>Whether there's an old fence to remove</li>
+          <li>HOA fence rules, if any</li>
+          <li>A photo of the yard or lot</li>
+        </ul>
+        <p>{business.street}, {business.city}, {business.state} {business.zip}</p>
+      </div>
+    </div>
+  </div></section>
+</Base>

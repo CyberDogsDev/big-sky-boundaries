@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { business } from '../data/site';
+---
+<Base title="Privacy Policy" description="How Big Sky Boundaries handles information submitted through this website.">
+  <PageHeader title="Privacy Policy" />
+  <section class="sec g"><div class="in prose">
+    <p>Last updated November 2026.</p>
+    <h3>What we collect</h3>
+    <p>When you request an estimate, we collect the name, phone number, town, and project details you enter so we can call you back. The form is processed by Netlify Forms and delivered to our office by email.</p>
+    <h3>What we do with it</h3>
+    <p>We use it to contact you about your fence project. We do not sell it, share it with advertisers, or add you to a mailing list.</p>
+    <h3>Analytics and cookies</h3>
+    <p>This site does not set tracking cookies. Our hosting provider records standard server logs, such as IP address and pages visited, to operate the site.</p>
+    <h3>Questions</h3>
+    <p>Call {business.phone} or write to {business.legalName}, {business.street}, {business.city}, {business.state} {business.zip}.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import TrustBar from '../components/TrustBar.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Check from '../components/Check.astro';
+import { business, fenceTypes, towns } from '../data/site';
+---
+<Base title="Fence Company in Billings, MT | Big Sky Boundaries" description="Big Sky Boundaries installs cedar, vinyl, wrought iron, chain link, and barbed wire fence for homes, businesses, and ranches in Billings, MT. Free estimates, one-year installation warranty." current="/">
+
+  <section class="hero g" style="background-image:url(/images/chainlink-vermeer-yard.jpg)"><div class="in">
+    <div class="copy">
+      <h1>Fence Installation in Billings, MT for Homes, Businesses, and Ranches</h1>
+      <p>Big Sky Boundaries is a locally owned fence company serving Billings and Yellowstone County since {business.founded}. We install cedar, vinyl, wrought iron, chain link, and barbed wire fence, and we back every job with a one-year installation warranty.</p>
+      <div class="acts"><a class="btn" href="/estimate/">Request a Free Estimate</a><a class="tel" href={business.phoneHref}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>{business.phone}</a></div>
+    </div>
+    <EstimateForm />
+  </div></section>
+
+  <TrustBar />
+
+  <section class="sec g" id="services"><div class="in stack">
+    <div class="intro"><h2>Fencing Services</h2><p>We started on ranches and grew into town through builders, landscapers, and word of mouth. Whatever you're fencing, we've built it before.</p></div>
+    <div class="cards">
+      <div class="card"><img src="/images/cedar-privacy-sign.jpg" alt="Cedar privacy fence at a Billings home" width="1200" height="900" loading="lazy"><div class="b"><h3>Residential Fencing</h3><p>Privacy fence, picket, and ornamental iron for homes across Billings, Billings Heights, Lockwood, and Laurel. Cedar, vinyl, and iron, built to HOA specs when needed.</p><a class="more" href="/residential/">Residential fencing »</a></div></div>
+      <div class="card"><img src="/images/chainlink-vermeer-yard.jpg" alt="Commercial chain link fence around an equipment yard" width="1800" height="1350" loading="lazy"><div class="b"><h3>Commercial Fencing</h3><p>Chain link, ornamental iron, and gates for equipment yards, shops, storage, and new construction. We work directly with general contractors and property managers.</p><a class="more" href="/commercial/">Commercial fencing »</a></div></div>
+      <div class="card"><img src="/images/barbed-wire-post.jpg" alt="Barbed wire ranch fence" width="900" height="1200" loading="lazy"><div class="b"><h3>Farm &amp; Ranch Fencing</h3><p>Barbed wire, ranch wire, corrals, and pasture fence on treated posts. Red Brand wire. Priced by the foot, and we'll fence as many miles as you need.</p><a class="more" href="/farm-ranch/">Farm &amp; ranch fencing »</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec grey g" id="why"><div class="in">
+    <div class="feat">
+      <img src="/images/vinyl-white-run.jpg" alt="White vinyl privacy fence installed in Billings" width="1600" height="1200" loading="lazy">
+      <div class="t">
+        <h2>Why Billings Homeowners and Builders Call Big Sky Boundaries</h2>
+        <ul class="checks">
+          <Check title="Posts set 36 inches deep in concrete">Below the frost line, so the fence stays straight through Montana winters and wind.</Check>
+          <Check title="Written per-foot price, usually the same day we visit">No surprises. The number on the estimate is the number on the invoice.</Check>
+          <Check title="Manufacturer warranty plus our one-year installation warranty">National Vinyl Products and Red Brand materials, installed by our own crew, not subcontractors.</Check>
+          <Check title="You talk to the owner">Dillon answers the phone, walks the line, and is on the job. Most of our work still comes from referrals.</Check>
+        </ul>
+        <div><a class="btn blue" href="/estimate/">Schedule a Free Estimate</a></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec g" id="materials"><div class="in stack">
+    <div class="intro"><h2>Fence Types We Install</h2><p>Not sure which one you need? Call us and we'll walk through it. Here's the short version.</p></div>
+    <div class="mats">
+      {fenceTypes.map((f) => <a class="mat" href={`/fence-types/#${f.id}`}><img src={f.image} alt={f.alt} loading="lazy"><b>{f.name}</b><span>{f.short}</span></a>)}
+    </div>
+  </div></section>
+
+  <section class="sec grey g" id="about"><div class="in">
+    <div class="about">
+      <img src="/images/dillon-ness.jpg" alt="Dillon Ness, owner of Big Sky Boundaries" width="643" height="900" loading="lazy">
+      <div class="t">
+        <h2>Meet the Owner, Dillon Ness</h2>
+        <p>Dillon was born and raised in Billings and grew up helping friends and family farm and ranch when he wasn't playing ball. He played college baseball at Western Nevada, MSU Billings, and Oregon State, then came home to Montana in 2014.</p>
+        <p>He started Big Sky Boundaries in {business.founded} fencing ranch ground. Builders and landscapers started calling, residential and commercial work followed, and the company has grown on referrals ever since. "I love what I do, and I love providing great fence to everyone I work with."</p>
+        <div class="areas">
+          <h3>Areas We Serve</h3>
+          <ul>{towns.slice(0, 12).map((t) => <li>{t}</li>)}</ul>
+          <p style="font-size:15px;color:var(--mute)">Ranch and commercial work anywhere in south-central Montana. <a href="/areas-served/">See all areas</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <CtaBand />
+</Base>

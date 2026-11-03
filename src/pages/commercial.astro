@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Check from '../components/Check.astro';
+---
+<Base title="Commercial Fence Contractor in Billings, MT" description="Chain link, ornamental iron, and gates for equipment yards, shops, storage, and new construction in Billings, MT. Big Sky Boundaries works directly with general contractors and property managers." current="/commercial/">
+  <PageHeader title="Commercial Fencing" lead="Security and perimeter fence for equipment yards, shops, storage lots, and new construction. We work with general contractors, property managers, and owners." image="/images/chainlink-vermeer-yard.jpg" crumb="Commercial" />
+
+  <section class="sec g"><div class="in">
+    <div class="feat flip">
+      <div class="prose">
+        <h2>Built to spec, on schedule</h2>
+        <p>Commercial fence is about getting the perimeter closed on time so the rest of the job can move. We bid from your drawings, show up when we say we will, and coordinate with your other trades.</p>
+        <p>Most of our commercial work is chain link: equipment yards, storage lots, shop perimeters, and construction sites around Billings and Lockwood. We also install ornamental iron for office and retail entries, and build gates for both.</p>
+        <ul class="checks">
+          <Check title="Chain link, 4 to 8 ft">Galvanized or black vinyl-coated, 9-gauge or 11-gauge, with barbed-wire arms and privacy slats as needed.</Check>
+          <Check title="Ornamental iron">Powder-coated steel panels for entries, parking, and anywhere the fence is visible from the street.</Check>
+          <Check title="Gates">Swing and cantilever slide gates. We coordinate with your operator and access-control installer.</Check>
+          <Check title="Repairs and extensions">Storm damage, vehicle damage, and adding onto an existing fence line.</Check>
+        </ul>
+      </div>
+      <img src="/images/chainlink-privacy-slats.jpg" alt="Chain link fence with privacy slats" width="900" height="1200">
+    </div>
+  </div></section>
+
+  <section class="sec grey g"><div class="in stack">
+    <div class="intro"><h2>Recent commercial work</h2><p>Black 9-gauge chain link around the Vermeer Rocky Mountain equipment yard in Billings, 640 feet with two drive gates. See more on the <a href="/projects/">projects page</a>.</p></div>
+    <img src="/images/chainlink-vermeer-yard.jpg" alt="Black chain link fence around the Vermeer equipment yard in Billings" width="1800" height="1350" loading="lazy" style="border-radius:10px">
+  </div></section>
+
+  <section class="sec g"><div class="in" style="max-width:720px"><EstimateForm flat heading="Request a Commercial Bid" /></div></section>
+  <CtaBand title="Need a bid on a commercial job?" text="Send drawings or a site address and we'll get you a number." />
+</Base>

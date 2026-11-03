@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import TrustBar from '../components/TrustBar.astro';
+import { business } from '../data/site';
+---
+<Base title="About Big Sky Boundaries | Owner Dillon Ness" description="Big Sky Boundaries is a locally owned fence contractor in Billings, Montana, started in 2015 by Dillon Ness. Learn how we work and what we stand behind." current="/about/">
+  <PageHeader title="About Big Sky Boundaries" lead="Locally owned and operated in Billings since 2015. Helping you set boundaries with no worries and no hassle." image="/images/crew-vinyl-install.jpg" crumb="About" />
+  <TrustBar />
+
+  <section class="sec g"><div class="in">
+    <div class="about">
+      <img src="/images/dillon-ness.jpg" alt="Dillon Ness, owner and operator of Big Sky Boundaries" width="643" height="900">
+      <div class="t prose">
+        <h2>Dillon Ness, owner and operator</h2>
+        <p>Dillon was born and raised in Billings. He grew up helping friends and family farm and ranch when he wasn't playing sports, played Legion baseball for the Royals and Scarlets, and graduated from Billings Senior High.</p>
+        <p>He went on to play college baseball at Western Nevada, MSU Billings, and Oregon State, then came back to Montana in 2014. When he's not working he's outdoors, hunting and fishing.</p>
+        <p>Dillon always wanted to be self-employed, provide jobs, and offer Billings a fence company that does what it says. He started Big Sky Boundaries in {business.founded} fencing ranch ground, built a reputation with the farm and ranch community, and then moved into residential and commercial work through local builders, landscapers, and homeowners. Nearly all of the business still comes by word of mouth.</p>
+        <p><em>"I love what I do, and I love providing great fence to everyone I work with."</em></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec grey g"><div class="in stack">
+    <div class="intro"><h2>What we stand behind</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Our own crew</h3><p>The people who give you the estimate are the people who build the fence. No subcontractors.</p></div>
+      <div class="step"><h3>Name-brand materials</h3><p>National Vinyl Products fence and Red Brand wire. Every product carries the manufacturer's warranty.</p></div>
+      <div class="step"><h3>One-year installation warranty</h3><p>If something we installed moves, leans, or fails in the first year, we come fix it.</p></div>
+    </div>
+  </div></section>
+
+  <CtaBand />
+</Base>

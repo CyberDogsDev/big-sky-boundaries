@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Page Not Found" description="That page isn't here.">
+  <PageHeader title="That page isn't here" lead="The link may be old. Try one of these instead." />
+  <section class="sec g"><div class="in prose">
+    <ul style="display:grid;gap:8px">
+      <li><a href="/">Home</a></li>
+      <li><a href="/fence-types/">Fence types</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/estimate/">Request a free estimate</a></li>
+    </ul>
+  </div></section>
+  <CtaBand />
+</Base>

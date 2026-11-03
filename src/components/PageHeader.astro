@@ -1,0 +1,11 @@
+---
+interface Props { title: string; lead?: string; image?: string; crumb?: string }
+const { title, lead, image = '/images/header-cedar.jpg', crumb } = Astro.props;
+---
+<section class="ph g" style={`background-image:url(${image})`}>
+  <div class="in">
+    {crumb && <p class="crumb"><a href="/">Home</a> › {crumb}</p>}
+    <h1>{title}</h1>
+    {lead && <p>{lead}</p>}
+  </div>
+</section>
