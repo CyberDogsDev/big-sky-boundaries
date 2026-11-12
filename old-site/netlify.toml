@@ -1,0 +1,5 @@
+# Static snapshot of the old WordPress site (bigskyboundaries.com), taken 2026-11-12.
+# No build step: deploy from this folder with  netlify deploy --prod --dir site
+[build]
+  publish = "site"
+  command = ""
