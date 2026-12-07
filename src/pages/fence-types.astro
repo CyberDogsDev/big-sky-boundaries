@@ -18,7 +18,7 @@ import { fenceTypes } from '../data/site';
 
   {fenceTypes.map((f, i) => (
     <section class={`sec g ${i % 2 === 0 ? 'alt' : ''}`} id={f.id}><div class="in">
-      <div class={`feat ${i % 2 === 1 ? 'flip' : ''}`}>
+      <div class={`feat rv ${i % 2 === 1 ? 'flip' : ''}`}>
         <img src={f.image} alt={f.alt} loading="lazy">
         <div class="prose">
           <h2>{f.name}</h2>

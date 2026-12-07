@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import EstimateForm from '../components/EstimateForm.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Check from '../components/Check.astro';
+import HomeownerReplace from '../components/HomeownerReplace.astro';
 ---
 <Base title="Residential Fence Installation in Billings, MT" description="Cedar, vinyl, and wrought iron fence for homes in Billings, Billings Heights, Lockwood, and Laurel. Privacy fence, picket, and gates. Free estimates from Big Sky Boundaries." current="/residential/">
   <PageHeader title="Residential Fencing" lead="Privacy, curb appeal, dogs, and HOA rules. Cedar, vinyl, and ornamental iron for homes around Billings." crumb="Residential" />
@@ -25,15 +26,17 @@ import Check from '../components/Check.astro';
     </div>
   </div></section>
 
-  <section class="sec alt g"><div class="in stack">
-    <div class="intro"><h2>How a residential job goes</h2></div>
+  <HomeownerReplace flip={false} />
+
+  <section class="sec g"><div class="in stack">
+    <div class="intro rv"><h2>How a residential job goes</h2></div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Call or send the form</h3><p>Tell us the town, rough footage, and what the fence is for. We call back the same business day.</p></div>
-      <div class="step"><div class="n">2</div><h3>We walk the line</h3><p>We measure, check property pins and utility locates, and talk through materials. You get a written per-foot price.</p></div>
-      <div class="step"><div class="n">3</div><h3>We build it</h3><p>Most yards take two to four days. Posts cure before panels go on. We haul off the old fence.</p></div>
+      <div class="step rv"><div class="n">1</div><h3>Call or send the form</h3><p>Tell us the town, rough footage, and what the fence is for. We call back the same business day.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>We walk the line</h3><p>We measure, check property pins and utility locates, and talk through materials. You get a written per-foot price.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>We build it</h3><p>Most yards take two to four days. Posts cure before panels go on. We haul off the old fence.</p></div>
     </div>
   </div></section>
 
-  <section class="sec g"><div class="in" style="max-width:720px"><EstimateForm boxed heading="Get a Residential Fence Estimate" /></div></section>
+  <section class="sec alt g"><div class="in" style="max-width:720px"><EstimateForm boxed heading="Get a Residential Fence Estimate" /></div></section>
   <CtaBand />
 </Base>

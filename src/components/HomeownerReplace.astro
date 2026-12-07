@@ -1,0 +1,23 @@
+---
+import Check from './Check.astro';
+import { business } from '../data/site';
+// flip puts the photo on the right. Turn it off where the section above already has its photo on the right.
+interface Props { flip?: boolean }
+const { flip = true } = Astro.props;
+---
+<section class="sec alt g" id="homeowners"><div class="in">
+  <div class:list={['feat', 'rv', { flip }]}>
+    <img src="/images/vinyl-tan-privacy.jpg" alt="Tan vinyl privacy fence around a backyard garden" width="936" height="1200" loading="lazy" decoding="async">
+    <div class="t">
+      <p class="eyebrow">For homeowners</p>
+      <h2>Replacing an old fence, or adding a new one</h2>
+      <p>If your fence is leaning, rotting, or just worn out, we can tear it out and build a new one in its place. If your yard has never had a fence, we install those too.</p>
+      <ul class="checks">
+        <Check title="Tear-out and replacement">We take out the old fence and put up the new one.</Check>
+        <Check title="New fence for existing homes">Cedar, vinyl, or ornamental iron for yards that don't have a fence yet.</Check>
+        <Check title="A written price first">We walk the line with you and give you a written per-foot price before any work starts.</Check>
+      </ul>
+      <div class="acts"><a class="btn" href="/estimate/">Get a replacement estimate</a><a class="btn ghost" href={business.phoneHref}>Call {business.phone}</a></div>
+    </div>
+  </div>
+</div></section>

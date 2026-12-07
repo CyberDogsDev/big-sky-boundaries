@@ -46,6 +46,7 @@ const ld = {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
@@ -78,6 +79,17 @@ const ld = {
   </footer>
 
   <div class="sticky"><a class="btn ghost" href={business.phoneHref}>Call {business.phone}</a><a class="btn" href="/estimate/">Request a Bid</a></div>
+
+  <script is:inline>
+    (function () {
+      var els = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('seen'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 
   <script>
     const hdr = document.getElementById('hdr');
