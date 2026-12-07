@@ -105,7 +105,7 @@ export const fenceTypes: FenceType[] = [
     alt: 'Black chain link fence around an equipment yard in Billings',
     body: [
       'Chain link is the workhorse. It is the lowest cost per foot, it goes up fast, and it lasts for decades with no maintenance.',
-      'We install galvanized and black vinyl-coated chain link in 9-gauge and 11-gauge, from 4 feet for a back yard up to 8 feet with barbed-wire arms for a commercial yard. Privacy slats are available in several colors.',
+      'We install galvanized and black vinyl-coated chain link in 9-gauge and 11-gauge, from 4 feet for a back yard up to 8 feet for a commercial yard. Privacy slats are available in several colors.',
       'Most of our commercial work is chain link: equipment yards, storage lots, shops, and new construction perimeters.',
     ],
   },
