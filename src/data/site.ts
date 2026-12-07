@@ -17,27 +17,9 @@ export const business = {
 };
 
 export const nav = [
-  { label: 'Home', href: '/' },
-  {
-    label: 'Fencing',
-    href: '/residential/',
-    children: [
-      { label: 'Residential', href: '/residential/' },
-      { label: 'Commercial', href: '/commercial/' },
-      { label: 'Farm & Ranch', href: '/farm-ranch/' },
-    ],
-  },
-  {
-    label: 'Fence Types',
-    href: '/fence-types/',
-    children: [
-      { label: 'Cedar & Wood', href: '/fence-types/#cedar' },
-      { label: 'Vinyl', href: '/fence-types/#vinyl' },
-      { label: 'Wrought Iron', href: '/fence-types/#iron' },
-      { label: 'Chain Link', href: '/fence-types/#chain-link' },
-      { label: 'Barbed & Ranch Wire', href: '/fence-types/#ranch-wire' },
-    ],
-  },
+  { label: 'Commercial', href: '/commercial/' },
+  { label: 'Residential', href: '/residential/' },
+  { label: 'Fence Types', href: '/fence-types/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Areas Served', href: '/areas-served/' },
   { label: 'About', href: '/about/' },
@@ -83,7 +65,7 @@ export const fenceTypes: FenceType[] = [
     id: 'vinyl',
     name: 'Vinyl',
     short: 'Privacy or 3-rail. No maintenance.',
-    bestFor: 'Privacy or ranch-rail look with no upkeep. Popular on new builds.',
+    bestFor: 'Privacy or rail fence with no upkeep. The standard on new builds.',
     height: '4 to 6 ft',
     upkeep: 'Hose it off',
     warranty: 'Lifetime manufacturer plus 1-year installation',
@@ -91,7 +73,7 @@ export const fenceTypes: FenceType[] = [
     alt: 'White vinyl privacy fence installed by Big Sky Boundaries',
     body: [
       'Vinyl costs more than cedar up front and then costs nothing after that. No staining, no warping, no rot. It stays white.',
-      'We install National Vinyl Products fence, which carries a lifetime manufacturer warranty, in privacy, semi-private, picket, and 2-rail or 3-rail ranch styles. White and tan are the usual colors.',
+      'We install National Vinyl Products fence, which carries a lifetime manufacturer warranty, in privacy, semi-private, picket, and 2-rail and 3-rail styles. White and tan are the usual colors.',
       'Vinyl is the most common choice on new construction around Billings Heights, Lockwood, and Laurel, and it is what most HOAs are expecting.',
     ],
   },
@@ -127,22 +109,6 @@ export const fenceTypes: FenceType[] = [
       'Most of our commercial work is chain link: equipment yards, storage lots, shops, and new construction perimeters.',
     ],
   },
-  {
-    id: 'ranch-wire',
-    name: 'Barbed & Ranch Wire',
-    short: 'Pasture and property lines.',
-    bestFor: 'Pasture, property lines, corrals, and acreage. Priced by the foot.',
-    height: '4 ft, 4 or 5 strand',
-    upkeep: 'Tighten after the first winter',
-    warranty: '1-year installation',
-    image: '/images/barbed-wire-post.jpg',
-    alt: 'Barbed wire ranch fence on treated posts outside Billings',
-    body: [
-      'This is where Big Sky Boundaries started. Barbed wire, smooth wire, and woven wire on treated wood or steel T-posts, with wood braces at the corners and gates.',
-      'We run Red Brand wire, 4-strand or 5-strand, and we build corrals, round pens, and wire-filled rail fence for horses and cattle.',
-      'Ranch fence is priced by the foot, and we will fence as many miles as you need. We work anywhere in south-central Montana.',
-    ],
-  },
 ];
 
 export type Project = {
@@ -150,7 +116,7 @@ export type Project = {
   alt: string;
   title: string;
   where: string;
-  segment: 'Residential' | 'Commercial' | 'Farm & Ranch';
+  segment: 'Residential' | 'Commercial';
   type: string;
 };
 
@@ -160,10 +126,6 @@ export const projects: Project[] = [
   { image: '/images/vinyl-white-run.jpg', alt: 'White vinyl privacy fence along a new lot', title: 'White vinyl privacy on a new build', where: 'Lockwood', segment: 'Residential', type: 'Vinyl' },
   { image: '/images/cedar-privacy-sign.jpg', alt: 'Cedar privacy fence with Big Sky Boundaries sign', title: 'Cedar privacy fence', where: 'Billings', segment: 'Residential', type: 'Cedar & Wood' },
   { image: '/images/iron-fence-stone-wall.jpg', alt: 'Black ornamental iron fence on a stone wall', title: 'Ornamental iron on stone wall', where: 'Billings', segment: 'Residential', type: 'Wrought Iron' },
-  { image: '/images/ranch-rail-fence.jpg', alt: 'Round-rail wood ranch fence in front of a home on acreage', title: 'Round-rail fence on acreage', where: 'Shepherd', segment: 'Farm & Ranch', type: 'Cedar & Wood' },
-  { image: '/images/barbed-wire-post.jpg', alt: 'Barbed wire fence on treated posts along a field', title: '4-strand barbed wire, Red Brand', where: 'Huntley', segment: 'Farm & Ranch', type: 'Barbed & Ranch Wire' },
-  { image: '/images/corral-panels.jpg', alt: 'Wood and wire corral panels', title: 'Corral and wire-filled rail', where: 'Laurel', segment: 'Farm & Ranch', type: 'Barbed & Ranch Wire' },
-  { image: '/images/crew-welding-corral.jpg', alt: 'Crew member welding a corral panel', title: 'Welded pipe corral', where: 'Worden', segment: 'Farm & Ranch', type: 'Barbed & Ranch Wire' },
   { image: '/images/chainlink-privacy-slats.jpg', alt: 'Chain link fence with privacy slats', title: 'Chain link with privacy slats', where: 'Billings', segment: 'Commercial', type: 'Chain Link' },
   { image: '/images/vinyl-tan-privacy.jpg', alt: 'Tan vinyl privacy fence around a backyard garden', title: 'Tan vinyl privacy', where: 'Billings', segment: 'Residential', type: 'Vinyl' },
   { image: '/images/crew-vinyl-install.jpg', alt: 'Crew installing white vinyl fence in winter', title: 'Vinyl privacy, installed in January', where: 'Billings', segment: 'Residential', type: 'Vinyl' },

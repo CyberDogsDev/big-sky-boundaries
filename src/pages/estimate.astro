@@ -4,12 +4,12 @@ import PageHeader from '../components/PageHeader.astro';
 import EstimateForm from '../components/EstimateForm.astro';
 import { business } from '../data/site';
 ---
-<Base title="Free Fence Estimate in Billings, MT" description="Request a free fence estimate from Big Sky Boundaries. Four quick questions, a call back the same business day, and an on-site visit within a few days." current="/estimate/">
-  <PageHeader title="Free Estimate" lead="Four questions. We'll call you back with next steps, usually the same business day." image="/images/vinyl-white-run.jpg" crumb="Free Estimate" />
+<Base title="Free Fence Estimate in Billings, MT" description="Request a free fence estimate from Big Sky Boundaries. A few quick questions, a call back the same business day, and an on-site visit within a few days." current="/estimate/">
+  <PageHeader title="Free Estimate" lead="A few quick questions. We'll call you back with next steps, usually the same business day." crumb="Free Estimate" />
 
   <section class="sec g"><div class="in">
     <div class="feat" style="align-items:start">
-      <EstimateForm flat />
+      <EstimateForm boxed />
       <div class="prose">
         <h2>Or just call</h2>
         <p style="font-family:var(--head);font-size:30px;font-weight:800"><a href={business.phoneHref} style="text-decoration:none">{business.phone}</a></p>

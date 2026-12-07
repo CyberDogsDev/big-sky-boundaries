@@ -48,3 +48,15 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Farm & ranch page retired (no longer offered)
+[[redirects]]
+  from = "/farm-ranch/*"
+  to = "/"
+  status = 301
+
+# Farm & ranch page retired (no longer offered)
+[[redirects]]
+  from = "/farm-ranch/*"
+  to = "/"
+  status = 301

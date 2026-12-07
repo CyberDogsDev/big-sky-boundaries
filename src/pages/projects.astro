@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { projects } from '../data/site';
-const segments = ['All', 'Residential', 'Commercial', 'Farm & Ranch'];
+const segments = ['All', 'Commercial', 'Residential'];
 ---
-<Base title="Fence Projects in Billings, MT" description="Photos of cedar, vinyl, iron, chain link, and ranch fence installed by Big Sky Boundaries around Billings, Laurel, Lockwood, Shepherd, and Huntley, Montana." current="/projects/">
-  <PageHeader title="Our Projects" lead="Real jobs around Billings and Yellowstone County. Filter by the kind of work you're planning." image="/images/header-chainlink.jpg" crumb="Projects" />
+<Base title="Fence Projects in Billings, MT" description="Photos of cedar, vinyl, iron, and chain link fence installed by Big Sky Boundaries around Billings, the Heights, Lockwood, and Laurel, Montana." current="/projects/">
+  <PageHeader title="Our Projects" lead="Real jobs around Billings and Yellowstone County. Filter by the kind of work you're planning." crumb="Projects" />
 
   <section class="sec g"><div class="in stack">
     <div class="filters" role="group" aria-label="Filter projects">

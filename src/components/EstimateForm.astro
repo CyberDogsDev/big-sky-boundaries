@@ -1,23 +1,27 @@
 ---
 import { business } from '../data/site';
-interface Props { flat?: boolean; heading?: string }
-const { flat = false, heading = 'Get Your Free Estimate' } = Astro.props;
+interface Props { boxed?: boolean; heading?: string; text?: string }
+const { boxed = false, heading = 'Request a Bid or Free Estimate', text } = Astro.props;
 ---
-<div class:list={['quote', { flat }]}>
-  <div><h2>{heading}</h2><p>Fill this out or call <a href={business.phoneHref}>{business.phone}</a>. We usually get back to you the same business day and can be on site within a few days.</p></div>
-  <form name="estimate" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+<div class:list={['quote', { boxed }]}>
+  <div><h2>{heading}</h2><p>{text ?? <>Send the form or call <a href={business.phoneHref}>{business.phone}</a>. We usually get back to you the same business day.</>}</p></div>
+  <form name="estimate" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="estimate">
-    <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     <div class="two">
       <label>Name<input name="name" type="text" autocomplete="name" required></label>
-      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label><span>Company <i>(optional)</i></span><input name="company" type="text" autocomplete="organization"></label>
     </div>
     <div class="two">
-      <label>Town<input name="town" type="text" placeholder="Billings" autocomplete="address-level2"></label>
-      <label>Fence type<select name="type"><option>Not sure yet</option><option>Cedar / wood</option><option>Vinyl</option><option>Wrought iron</option><option>Chain link</option><option>Barbed / ranch wire</option><option>Repair or staining</option></select></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label><span>Email <i>(optional)</i></span><input name="email" type="email" autocomplete="email"></label>
     </div>
-    <label>Tell us about the project<textarea name="details" placeholder="Back yard, about 180 ft, replacing old chain link."></textarea></label>
-    <button class="btn" type="submit">Send My Request</button>
-    <small>No spam, no sales calls. Just a call back from the office.</small>
+    <div class="two">
+      <label>Job location<input name="town" type="text" placeholder="Town, subdivision, or address" autocomplete="address-level2"></label>
+      <label>Fence type<select name="type"><option>Not sure yet</option><option>Cedar / wood</option><option>Vinyl</option><option>Wrought iron</option><option>Chain link</option><option>Repair or staining</option></select></label>
+    </div>
+    <label>Project details<textarea name="details" placeholder="New build in Lockwood, about 180 ft of 6 ft white vinyl. Lot is graded and ready."></textarea></label>
+    <button class="btn" type="submit">Send Request</button>
+    <small>We'll call you back. No spam, no sales calls.</small>
   </form>
 </div>

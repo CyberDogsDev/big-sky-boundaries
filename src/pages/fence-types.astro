@@ -4,8 +4,8 @@ import PageHeader from '../components/PageHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { fenceTypes } from '../data/site';
 ---
-<Base title="Fence Types: Cedar, Vinyl, Iron, Chain Link, Barbed Wire" description="Compare the fence types Big Sky Boundaries installs in Billings, MT: cedar, vinyl, wrought iron, chain link, and barbed wire. Best uses, heights, upkeep, and warranty for each." current="/fence-types/">
-  <PageHeader title="Fence Types We Install" lead="Five materials. Which one is right depends on what you're keeping in or out, how much upkeep you want, and the budget. Here's the honest comparison." image="/images/header-vinyl.jpg" crumb="Fence Types" />
+<Base title="Fence Types: Cedar, Vinyl, Wrought Iron, Chain Link" description="Compare the fence types Big Sky Boundaries installs in Billings, MT: cedar, vinyl, wrought iron, and chain link. Best uses, heights, upkeep, and warranty for each." current="/fence-types/">
+  <PageHeader title="Fence Types We Install" lead="Four materials. Which one is right depends on what you're keeping in or out, how much upkeep you want, and the budget. Here's the honest comparison." crumb="Fence Types" />
 
   <section class="sec g"><div class="in stack">
     <div class="tbl"><table>
@@ -17,13 +17,13 @@ import { fenceTypes } from '../data/site';
   </div></section>
 
   {fenceTypes.map((f, i) => (
-    <section class={`sec g ${i % 2 === 0 ? 'grey' : ''}`} id={f.id}><div class="in">
+    <section class={`sec g ${i % 2 === 0 ? 'alt' : ''}`} id={f.id}><div class="in">
       <div class={`feat ${i % 2 === 1 ? 'flip' : ''}`}>
         <img src={f.image} alt={f.alt} loading="lazy">
         <div class="prose">
           <h2>{f.name}</h2>
           {f.body.map((p) => <p>{p}</p>)}
-          <p><a class="btn blue" href="/estimate/">Get a {f.name.split(' ')[0]} fence estimate</a></p>
+          <p><a class="btn" href="/estimate/">Get a {f.name.split(' ')[0]} fence estimate</a></p>
         </div>
       </div>
     </div></section>

@@ -42,41 +42,23 @@ const ld = {
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content="https://bigskyboundaries.com/images/chainlink-vermeer-yard.jpg">
-  <meta name="theme-color" content="#0b3466">
+  <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
-  <div class="strip g"><div class="in">
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{business.street}, {business.city}, {business.state} {business.zip}</span>
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-2V6h2v5h4v2h-4z"/></svg>{business.hours}</span>
-    <span>Licensed and insured in Montana</span>
-  </div></div>
-
   <header class="hdr g" id="hdr"><div class="in">
-    <a class="logo" href="/" aria-label="Big Sky Boundaries home"><img src="/images/logo.png" alt="Big Sky Boundaries" width="1237" height="461"></a>
+    <a class="logo" href="/" aria-label="Big Sky Boundaries home"><img src="/images/logo-header.png" alt="Big Sky Boundaries" width="1237" height="461"></a>
     <nav aria-label="Main">
       <ul>
-        {nav.map((item) => (
-          <li>
-            <a href={item.href} class={current === item.href ? 'on' : undefined} aria-current={current === item.href ? 'page' : undefined}>
-              {item.label}
-              {item.children && <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg>}
-            </a>
-            {item.children && (
-              <ul class="sub">
-                {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-              </ul>
-            )}
-          </li>
-        ))}
+        {nav.map((item) => <li><a href={item.href} class={current === item.href ? 'on' : undefined} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>)}
       </ul>
     </nav>
     <div class="call">
-      <a class="tel" href={business.phoneHref}><small>Call for a free estimate</small><b>{business.phone}</b></a>
-      <a class="btn" href="/estimate/">Free Estimate</a>
+      <a class="tel" href={business.phoneHref}>{business.phone}</a>
+      <a class="btn" href="/estimate/">Request a Bid</a>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="hdr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>Menu</button>
     </div>
   </div></header>
@@ -87,15 +69,15 @@ const ld = {
 
   <footer class="g">
     <div class="in cols">
-      <div class="logo"><img src="/images/logo-white.png" alt="Big Sky Boundaries" width="1237" height="463"><p>Locally owned fence contractor in Billings, Montana since {business.founded}. Residential, commercial, and farm &amp; ranch.</p></div>
-      <div><h3>Fencing</h3><ul><li><a href="/residential/">Residential</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/farm-ranch/">Farm &amp; Ranch</a></li><li><a href="/projects/">Projects</a></li><li><a href="/areas-served/">Areas Served</a></li></ul></div>
-      <div><h3>Fence Types</h3><ul><li><a href="/fence-types/#cedar">Cedar &amp; Wood</a></li><li><a href="/fence-types/#vinyl">Vinyl</a></li><li><a href="/fence-types/#iron">Wrought Iron</a></li><li><a href="/fence-types/#chain-link">Chain Link</a></li><li><a href="/fence-types/#ranch-wire">Barbed &amp; Ranch Wire</a></li></ul></div>
+      <div class="logo"><img src="/images/logo-white.png" alt="Big Sky Boundaries" width="1237" height="463"><p>Locally owned fence contractor in Billings, Montana since {business.founded}. Fence for builders, general contractors, businesses, and homeowners.</p></div>
+      <div><h3>Fencing</h3><ul><li><a href="/commercial/">Commercial &amp; Builders</a></li><li><a href="/residential/">Residential</a></li><li><a href="/projects/">Projects</a></li><li><a href="/areas-served/">Areas Served</a></li></ul></div>
+      <div><h3>Fence Types</h3><ul><li><a href="/fence-types/#cedar">Cedar &amp; Wood</a></li><li><a href="/fence-types/#vinyl">Vinyl</a></li><li><a href="/fence-types/#iron">Wrought Iron</a></li><li><a href="/fence-types/#chain-link">Chain Link</a></li></ul></div>
       <div><h3>Contact</h3><ul><li>{business.street}<br>{business.city}, {business.state} {business.zip}</li><li><a href={business.phoneHref}>{business.phone}</a></li><li>{business.hours}</li><li><a href={business.facebook} rel="noopener">Facebook</a></li><li><a href="/estimate/">Request a free estimate</a></li></ul></div>
     </div>
     <div class="in copy"><span>© {new Date().getFullYear()} {business.legalName}. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a></span></div>
   </footer>
 
-  <div class="sticky"><a class="btn blue" href={business.phoneHref}>Call {business.phone}</a><a class="btn" href="/estimate/">Free Estimate</a></div>
+  <div class="sticky"><a class="btn ghost" href={business.phoneHref}>Call {business.phone}</a><a class="btn" href="/estimate/">Request a Bid</a></div>
 
   <script>
     const hdr = document.getElementById('hdr');
