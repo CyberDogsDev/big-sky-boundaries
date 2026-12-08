@@ -6,8 +6,9 @@ interface Props {
   title: string;
   description: string;
   current?: string;
+  noindex?: boolean;
 }
-const { title, description, current = '' } = Astro.props;
+const { title, description, current = '', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title.includes('Big Sky Boundaries') ? title : `${title} | Big Sky Boundaries`;
 const ld = {
@@ -36,6 +37,7 @@ const ld = {
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
@@ -46,6 +48,7 @@ const ld = {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
@@ -69,8 +72,8 @@ const ld = {
 
   <footer class="g">
     <div class="in cols">
-      <div class="logo"><img src="/images/logo-white.png" alt="Big Sky Boundaries" width="1237" height="463"><p>Locally owned fence contractor in Billings, Montana since {business.founded}. Fence for builders, general contractors, businesses, and homeowners.</p></div>
-      <div><h3>Fencing</h3><ul><li><a href="/commercial/">Commercial &amp; Builders</a></li><li><a href="/residential/">Residential</a></li><li><a href="/projects/">Projects</a></li><li><a href="/areas-served/">Areas Served</a></li></ul></div>
+      <div class="logo"><img src="/images/logo-footer.png" alt="Big Sky Boundaries" width="1237" height="463"><p>Locally owned fence contractor in Billings, Montana since {business.founded}. Fence for builders, general contractors, businesses, and homeowners.</p></div>
+      <div><h3>Fencing</h3><ul><li><a href="/commercial/">Commercial</a></li><li><a href="/residential/">Residential</a></li><li><a href="/projects/">Projects</a></li><li><a href="/areas-served/">Areas Served</a></li></ul></div>
       <div><h3>Fence Types</h3><ul><li><a href="/fence-types/#cedar">Cedar &amp; Wood</a></li><li><a href="/fence-types/#vinyl">Vinyl</a></li><li><a href="/fence-types/#iron">Wrought Iron</a></li><li><a href="/fence-types/#chain-link">Chain Link</a></li></ul></div>
       <div><h3>Contact</h3><ul><li>{business.street}<br>{business.city}, {business.state} {business.zip}</li><li><a href={business.phoneHref}>{business.phone}</a></li><li>{business.hours}</li><li><a href={business.facebook} rel="noopener">Facebook</a></li><li><a href="/estimate/">Request a free estimate</a></li></ul></div>
     </div>
@@ -78,6 +81,17 @@ const ld = {
   </footer>
 
   <div class="sticky"><a class="btn ghost" href={business.phoneHref}>Call {business.phone}</a><a class="btn" href="/estimate/">Request a Bid</a></div>
+
+  <script is:inline>
+    (function () {
+      var els = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('seen'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 
   <script>
     const hdr = document.getElementById('hdr');
