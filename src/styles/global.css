@@ -68,10 +68,10 @@ ul, ol { margin: 0; padding-left: 22px; }
 }
 @media (max-width: 600px) {
   .hdr .btn, .hdr .tel { display: none; }
-  /* Logo sized so the wordmark's cap height is about 14px. It can shrink on very narrow screens; the Menu button cannot. */
+  /* Logo is 68px tall (about 182px wide, wordmark cap height about 9.6px) in an ~80px header. It can shrink on very narrow screens (object-fit keeps its proportions); the Menu button cannot. */
   .hdr .in { gap: 12px; padding-block: 6px; }
-  .hdr .logo { flex: 0 1 268px; min-width: 0; }
-  .hdr .logo img { width: 100%; height: auto; }
+  .hdr .logo { flex: 0 1 auto; min-width: 0; }
+  .hdr .logo img { height: 68px; width: auto; object-fit: contain; object-position: left center; }
   .hdr .call { flex: none; }
   .hdr .menu { flex-direction: column; gap: 2px; min-width: 44px; min-height: 44px; padding: 5px 6px; font-size: 11px; line-height: 1.2; }
 }
