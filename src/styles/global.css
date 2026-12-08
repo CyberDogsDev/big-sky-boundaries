@@ -283,7 +283,7 @@ footer h3 { color: var(--white); font-size: 15px; font-weight: 600; margin-botto
 footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 footer a { color: #d3d8de; text-decoration: none; }
 footer a:hover { color: var(--white); text-decoration: underline; }
-footer .logo img { height: 52px; width: auto; margin-bottom: 14px; }
+footer .logo img { display: block; height: 80px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; margin-bottom: 14px; }
 footer .logo p { max-width: 34ch; }
 footer .copy { border-top: 1px solid rgba(255, 255, 255, .1); padding-block: 18px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 @media (max-width: 860px) { footer .cols { grid-template-columns: 1fr 1fr; } footer .logo { grid-column: 1 / -1; } }

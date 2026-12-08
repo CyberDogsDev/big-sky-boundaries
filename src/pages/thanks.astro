@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { business } from '../data/site';
 ---
-<Base title="Request Received" description="Thanks for contacting Big Sky Boundaries. We'll call you back shortly.">
+<Base title="Request Received" noindex description="Thanks for contacting Big Sky Boundaries. We'll call you back shortly.">
   <PageHeader title="Got it. We'll call you." lead="Your request is in. Expect a call back the same business day, Monday through Saturday." />
   <section class="sec g"><div class="in prose">
     <p>Need us sooner? Call <a href={business.phoneHref}>{business.phone}</a>.</p>
