@@ -13,7 +13,7 @@ const segments = ['All', 'Commercial', 'Residential'];
       {segments.map((s) => <button type="button" data-seg={s} aria-pressed={s === 'All' ? 'true' : 'false'}>{s}</button>)}
     </div>
     <div class="grid" id="projects">
-      {projects.map((p) => <figure class="proj" data-seg={p.segment} style="margin:0"><img src={p.image} alt={p.alt} loading="lazy"><figcaption><b>{p.title}</b><br><span>{p.where} · {p.segment} · {p.type}</span></figcaption></figure>)}
+      {projects.map((p) => <figure class="proj" data-seg={p.segment} style="margin:0"><img src={p.image} alt={p.alt} loading="lazy"><figcaption><b>{p.title}</b><br><span>{p.where}, {p.segment.toLowerCase()}, {p.type.toLowerCase()}</span></figcaption></figure>)}
     </div>
   </div></section>
 

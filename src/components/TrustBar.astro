@@ -1,7 +1,10 @@
 ---
 import { business } from '../data/site';
+// solid turns the bar into the brand-blue band with white text. Used on the home page, under the hero.
+interface Props { solid?: boolean }
+const { solid = false } = Astro.props;
 ---
-<div class="trust g"><div class="in">
+<div class:list={['trust', 'g', { solid }]}><div class="in">
   <span><span class="stars" aria-hidden="true">★★★★★</span><a href={business.googleReviews} rel="noopener">{business.rating} on Google from {business.reviewCount} reviews</a></span>
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.4 9.3-7 11-3.6-1.7-7-6-7-11V5l7-3zm-1 13l6-6-1.4-1.4L11 12.2 8.4 9.6 7 11l4 4z"/></svg>One-year installation warranty</span>
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13v9H3zM16 9h3l2 3v3h-5zM6 17a2 2 0 1 0 0 .1zM17 17a2 2 0 1 0 0 .1z"/></svg>Free on-site estimates</span>

@@ -15,7 +15,7 @@ const inset = projects.find((p) => p.image === '/images/vinyl-white-corner.jpg')
 
   <section class="hero g"><div class="in">
     <div class="copy">
-      <p class="eyebrow">Billings, Montana · Since {business.founded}</p>
+      <p class="eyebrow">Billings, Montana, since {business.founded}</p>
       <h1>Fence for Billings builders, contractors, and homeowners.</h1>
       <p>We install cedar, vinyl, iron, and chain link fence on new construction and existing properties across Yellowstone County. Our own crew, a written per-foot price, and a one-year installation warranty.</p>
       <div class="acts"><a class="btn" href="/estimate/">Request a Bid</a><a class="btn ghost" href={business.phoneHref}>Call {business.phone}</a></div>
@@ -23,11 +23,11 @@ const inset = projects.find((p) => p.image === '/images/vinyl-white-corner.jpg')
     <figure class="shot">
       <img src="/images/vinyl-white-run.jpg" alt="White vinyl privacy fence installed on a new build in Lockwood" width="1600" height="1200" loading="eager" fetchpriority="high">
       <img class="inset" src={inset.image} alt={inset.alt} width="1200" height="1600" loading="lazy" decoding="async">
-      <figcaption class="chip">White vinyl privacy · Lockwood</figcaption>
+      <figcaption class="chip">White vinyl privacy in Lockwood</figcaption>
     </figure>
   </div></section>
 
-  <TrustBar />
+  <TrustBar solid />
 
   <section class="sec g" id="builders"><div class="in">
     <div class="feat rv">
@@ -49,22 +49,22 @@ const inset = projects.find((p) => p.image === '/images/vinyl-white-corner.jpg')
   <HomeownerReplace />
 
   <section class="sec g" id="services"><div class="in stack">
-    <div class="intro rv"><h2>What we build</h2></div>
+    <div class="intro rv"><h2 class="accent">What we build</h2></div>
     <div class="cards">
-      <a class="card rv" href="/commercial/"><span class="zoom"><img src="/images/chainlink-vermeer-yard.jpg" alt="Black chain link fence around an equipment yard in Billings" width="1800" height="1350" loading="lazy"></span><div class="b"><h3>Commercial and New Construction</h3><p>Subdivision fence for home builders, chain link and gates for yards and shops, and ornamental iron for entries. We work directly with builders, GCs, and property managers.</p><span class="more">Commercial fencing →</span></div></a>
-      <a class="card rv" href="/residential/"><span class="zoom"><img src="/images/cedar-privacy-sign.jpg" alt="Cedar privacy fence at a Billings home" width="1200" height="900" loading="lazy"></span><div class="b"><h3>Residential</h3><p>Privacy fence, picket, and ornamental iron for homeowners in Billings, the Heights, Lockwood, and Laurel. New fence, replacements, gates, and repairs.</p><span class="more">Residential fencing →</span></div></a>
+      <a class="card rv" href="/commercial/"><span class="zoom"><img src="/images/chainlink-vermeer-yard.jpg" alt="Black chain link fence around an equipment yard in Billings" width="1800" height="1350" loading="lazy"></span><div class="b"><h3>Commercial and New Construction</h3><p>Subdivision fence for home builders, chain link and gates for yards and shops, and ornamental iron for entries. We work directly with builders, GCs, and property managers.</p><span class="more">Commercial fencing</span></div></a>
+      <a class="card rv" href="/residential/"><span class="zoom"><img src="/images/cedar-privacy-sign.jpg" alt="Cedar privacy fence at a Billings home" width="1200" height="900" loading="lazy"></span><div class="b"><h3>Residential</h3><p>Privacy fence, picket, and ornamental iron for homeowners in Billings, the Heights, Lockwood, and Laurel. New fence, replacements, gates, and repairs.</p><span class="more">Residential fencing</span></div></a>
     </div>
   </div></section>
 
   <section class="sec alt g" id="work"><div class="in stack">
-    <div class="work-head rv"><h2>Recent work</h2><a class="more" href="/projects/">See more projects →</a></div>
+    <div class="work-head rv"><h2 class="accent">Recent work</h2><a class="more" href="/projects/">See more projects</a></div>
     <div class="work">
       {recent.map((p) => <figure class="rv"><img src={p.image} alt={p.alt} loading="lazy" decoding="async"><figcaption>{p.title}</figcaption></figure>)}
     </div>
   </div></section>
 
   <section class="sec g" id="materials"><div class="in stack">
-    <div class="intro rv"><h2>Fence types</h2><p>Four materials, each with the manufacturer's warranty plus our one-year installation warranty.</p></div>
+    <div class="intro rv"><h2 class="accent">Fence types</h2><p>Four materials, each with the manufacturer's warranty plus our one-year installation warranty.</p></div>
     <div class="mats">
       {fenceTypes.map((f) => <a class="mat rv" href={`/fence-types/#${f.id}`}><span class="zoom"><img src={f.image} alt={f.alt} loading="lazy"></span><b>{f.name}</b><span>{f.short}</span></a>)}
     </div>
@@ -74,12 +74,12 @@ const inset = projects.find((p) => p.image === '/images/vinyl-white-corner.jpg')
     <div class="about rv">
       <img src="/images/dillon-ness.jpg" alt="Dillon Ness, owner of Big Sky Boundaries" width="643" height="900" loading="lazy">
       <div class="t">
-        <h2>Owner-run since {business.founded}</h2>
+        <h2 class="accent">Owner-run since {business.founded}</h2>
         <p>Dillon Ness was born and raised in Billings and started Big Sky Boundaries in {business.founded}. The company grew through local builders, landscapers, and homeowners, and nearly all of the work still comes by referral. Dillon bids the jobs and is on site for them.</p>
         <div class="areas">
           <ul>{towns.slice(0, 12).map((t) => <li>{t}</li>)}</ul>
         </div>
-        <p><a href="/about/">More about us</a> · <a href="/areas-served/">All areas served</a></p>
+        <p>Read <a href="/about/">more about us</a> or see <a href="/areas-served/">all areas served</a>.</p>
       </div>
     </div>
   </div></section>

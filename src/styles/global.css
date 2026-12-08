@@ -6,9 +6,13 @@
   --mute: #6a717c;
   --line: #e2e6eb;
   --alt: #f4f6f8;
-  --tint: #eaf1f9;
-  --tint-soft: #eef4fb;
-  --tint-line: #d5e2f1;
+  --tint: #dce8f5;
+  --tint-soft: #e3ecf8;
+  --tint-line: #c3d5ea;
+  --hero-a: #e6eef9;
+  --hero-b: #dfeaf7;
+  --on-blue: #dbe6f3;
+  --on-blue-n: #9cc3ee;
   --white: #ffffff;
   --head: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
@@ -35,6 +39,13 @@ ul, ol { margin: 0; padding-left: 22px; }
 .sec { padding-block: 88px; }
 .sec.alt { background: var(--alt); }
 .sec.tint { background: var(--tint); }
+/* solid brand-blue section with white text (residential steps) */
+.sec.blue { background: var(--blue); color: var(--on-blue); }
+.sec.blue h2, .sec.blue h3 { color: var(--white); }
+.sec.blue a { color: var(--white); }
+.sec.blue :focus-visible { outline-color: var(--white); }
+/* short blue bar above home page section headings that have no eyebrow */
+h2.accent::before { content: ''; display: block; width: 40px; height: 3px; background: var(--blue); margin-bottom: 16px; }
 .sec .intro { display: grid; gap: 12px; max-width: 64ch; }
 .sec .intro p { font-size: 19px; }
 .eyebrow { font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
@@ -48,8 +59,13 @@ ul, ol { margin: 0; padding-left: 22px; }
 .btn:hover { background: var(--blue-d); border-color: var(--blue-d); color: var(--white); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: #c5cbd3; }
 /* the default ghost outline is too faint on the blue tints */
-.hero .btn.ghost, .tint .btn.ghost { border-color: #7a8698; }
+.hero .btn.ghost, .tint .btn.ghost { border-color: #667285; }
 .btn.ghost:hover { border-color: var(--ink); color: var(--ink); background: transparent; }
+/* buttons on a solid blue section: white primary, white outline ghost */
+.sec.blue .btn { background: var(--white); color: var(--blue); border-color: var(--white); }
+.sec.blue .btn:hover { background: #e6edf6; border-color: #e6edf6; color: var(--blue-d); }
+.sec.blue .btn.ghost, .sec.blue .btn.ghost:hover { background: transparent; color: var(--white); border-color: var(--white); }
+.sec.blue .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(21, 24, 29, .16); }
@@ -104,8 +120,7 @@ ul, ol { margin: 0; padding-left: 22px; }
 }
 
 /* home hero */
-.hero { background: linear-gradient(180deg, var(--white) 0%, var(--tint-soft) 100%); }
-.hero + .trust { border-top-color: var(--tint-line); }
+.hero { background: linear-gradient(180deg, var(--hero-a) 0%, var(--hero-b) 100%); }
 .hero .in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; padding-block: 72px 80px; }
 .hero .copy { display: grid; gap: 22px; }
 .hero .copy p { font-size: 20px; max-width: 46ch; }
@@ -156,6 +171,13 @@ ul, ol { margin: 0; padding-left: 22px; }
 .trust a { color: inherit; text-decoration: none; }
 .trust a:hover { color: var(--blue); }
 @media (max-width: 760px) { .trust .in { justify-content: flex-start; } }
+/* solid brand-blue trust band (home, under the hero) */
+.trust.solid { background: var(--blue); border-color: var(--blue); }
+.trust.solid .in { color: var(--white); }
+.trust.solid svg { fill: var(--white); }
+.trust.solid .stars { color: var(--white); }
+.trust.solid a:hover { color: var(--white); text-decoration: underline; }
+.trust.solid a:focus-visible { outline-color: var(--white); }
 
 /* cards */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -233,6 +255,8 @@ td.small { color: var(--mute); font-size: 16px; }
 .step { display: grid; gap: 10px; align-content: start; border-top: 2px solid var(--ink); padding-top: 20px; }
 .step .n { font-family: var(--head); font-weight: 800; font-size: 30px; line-height: 1; color: var(--blue); }
 .step h3 { font-size: 21px; }
+.sec.blue .step { border-top-color: rgba(255, 255, 255, .6); }
+.sec.blue .step .n { color: var(--on-blue-n); }
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 28px; } }
 
 /* cta band */
